@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WealthPilot — Adaptive Wealth Intelligence</title>
+  <meta name="description"
+    content="AI-powered personal finance intelligence platform. Structure, simulate, and understand your financial future.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+  <!-- ═══════════ WIZARD ═══════════ -->
+  <div class="wizard-overlay" id="wizardOverlay">
+    <div class="wizard-card">
+      <div class="wizard-brand">
+        <h1>WealthPilot</h1>
+        <p>Adaptive Wealth Intelligence</p>
+      </div>
+
+      <!-- Progress -->
+      <div class="wizard-progress">
+        <div class="step-dot active" data-step="1">1</div>
+        <div class="step-line" data-line="1"></div>
+        <div class="step-dot" data-step="2">2</div>
+        <div class="step-line" data-line="2"></div>
+        <div class="step-dot" data-step="3">3</div>
+        <div class="step-line" data-line="3"></div>
+        <div class="step-dot" data-step="4">4</div>
+      </div>
+
+      <!-- Step 1: Basic Info -->
+      <div class="wizard-step active" data-step="1">
+        <div class="product-hero">
+          <h2>Your money, modeled.</h2>
+          <p class="hero-desc">
+            WealthPilot builds a complete financial simulation of your life — income trajectories,
+            expense projections, asset allocation, retirement readiness, and goal tracking —
+            all running in your browser. No sign-ups. No data leaves your device.
+          </p>
+          <div class="hero-features">
+            <div class="hero-text-feature"><span>+</span> Multi-Scenario</div>
+            <div class="hero-text-feature"><span>+</span> Risk DNA</div>
+            <div class="hero-text-feature"><span>+</span> Goal Tracker</div>
+            <div class="hero-text-feature"><span>+</span> What-If Engine</div>
+          </div>
+        </div>
+        <div class="hero-divider"></div>
+        <p class="step-subtitle">Enter your basics to get started.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Age</label>
+            <div class="input-stepper">
+              <button type="button" class="btn-step btn-step-minus" data-target="inputAge" data-step="1">−</button>
+              <input type="number" id="inputAge" placeholder="e.g. 28" min="18" max="70" step="1" value="28">
+              <button type="button" class="btn-step btn-step-plus" data-target="inputAge" data-step="1">+</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Monthly Salary (₹)</label>
+            <div class="input-stepper">
+              <button type="button" class="btn-step btn-step-minus" data-target="inputSalary"
+                data-step="1000">−</button>
+              <input type="number" id="inputSalary" placeholder="e.g. 100000" min="1000" step="1000" value="100000">
+              <button type="button" class="btn-step btn-step-plus" data-target="inputSalary" data-step="1000">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Financial Flow -->
+      <div class="wizard-step" data-step="2">
+        <h2>Your financial flow</h2>
+        <p class="step-subtitle">How money moves through your life each month.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Monthly Expenses (₹)</label>
+            <div class="input-stepper">
+              <button type="button" class="btn-step btn-step-minus" data-target="inputExpenses"
+                data-step="1000">−</button>
+              <input type="number" id="inputExpenses" placeholder="e.g. 45000" min="0" step="1000" value="45000">
+              <button type="button" class="btn-step btn-step-plus" data-target="inputExpenses"
+                data-step="1000">+</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Expected Annual Increment (%)</label>
+            <div class="input-stepper">
+              <button type="button" class="btn-step btn-step-minus" data-target="inputIncrement"
+                data-step="0.5">−</button>
+              <input type="number" id="inputIncrement" placeholder="e.g. 10" min="0" max="50" step="0.5" value="10">
+              <button type="button" class="btn-step btn-step-plus" data-target="inputIncrement"
+                data-step="0.5">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Your Investor DNA -->
+      <div class="wizard-step" data-step="3">
+        <h2>Your investor DNA</h2>
+        <p class="step-subtitle">No right answers. Just be honest — this shapes everything.</p>
+
+        <!-- Section 1: Identity — 4 personality cards in 2×2 grid -->
+        <div class="persona-section">
+          <label class="persona-label">Which investor sounds most like you?</label>
+          <div class="identity-grid">
+            <div class="identity-card" data-risk="conservative">
+              <div class="identity-icon">🏦</div>
+              <div class="identity-name">The Protector</div>
+              <div class="identity-quote">"I'd rather earn less than lose what I have."</div>
+            </div>
+            <div class="identity-card selected" data-risk="moderate">
+              <div class="identity-icon">♟️</div>
+              <div class="identity-name">The Strategist</div>
+              <div class="identity-quote">"Give me data, I'll make calculated bets."</div>
+            </div>
+            <div class="identity-card" data-risk="growth">
+              <div class="identity-icon">🌱</div>
+              <div class="identity-name">The Builder</div>
+              <div class="identity-quote">"I'm patient. Compound interest is my best friend."</div>
+            </div>
+            <div class="identity-card" data-risk="aggressive">
+              <div class="identity-icon">🔥</div>
+              <div class="identity-name">The Maverick</div>
+              <div class="identity-quote">"High risk, high reward. I'm all in."</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Gut Check — scenario with emotional reactions -->
+        <div class="persona-section">
+          <label class="persona-label">Gut check</label>
+          <div class="scenario-box">
+            <div class="scenario-text">
+              Markets crash <strong>30%</strong> overnight.<br>
+              Your <strong>₹10L</strong> portfolio is now <strong>₹7L</strong>.
+            </div>
+            <div class="scenario-reactions" id="reactionOptions">
+              <div class="scenario-react selected" data-reaction="panic">
+                <span class="react-emoji">😰</span>
+                <span class="react-label">Panic sell</span>
+              </div>
+              <div class="scenario-react" data-reaction="wait">
+                <span class="react-emoji">😐</span>
+                <span class="react-label">Wait it out</span>
+              </div>
+              <div class="scenario-react" data-reaction="hold">
+                <span class="react-emoji">😤</span>
+                <span class="react-label">Hold firm</span>
+              </div>
+              <div class="scenario-react" data-reaction="buy">
+                <span class="react-emoji">🤑</span>
+                <span class="react-label">Buy more</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: Experience — multi-select checklist -->
+        <div class="persona-section">
+          <label class="persona-label">What have you actually done?</label>
+          <p class="persona-hint">Select all that apply</p>
+          <div class="exp-checklist" id="experienceChecklist">
+            <label class="exp-check">
+              <input type="checkbox" checked> <span class="checkmark"></span>
+              <span>I have a savings account or FD</span>
+            </label>
+            <label class="exp-check">
+              <input type="checkbox"> <span class="checkmark"></span>
+              <span>I've invested in mutual funds or SIPs</span>
+            </label>
+            <label class="exp-check">
+              <input type="checkbox"> <span class="checkmark"></span>
+              <span>I've bought or sold stocks directly</span>
+            </label>
+            <label class="exp-check">
+              <input type="checkbox"> <span class="checkmark"></span>
+              <span>I track my portfolio at least monthly</span>
+            </label>
+            <label class="exp-check">
+              <input type="checkbox"> <span class="checkmark"></span>
+              <span>I've held through a market crash before</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Goals -->
+      <div class="wizard-step" data-step="4">
+        <h2>Your financial goals</h2>
+        <p class="step-subtitle">Define what you're building toward. Each goal has a name, target amount, and timeline.
+        </p>
+        <div class="goals-list" id="goalsList">
+          <div class="goal-card-input">
+            <div class="goal-card-header">
+              <span class="goal-card-number">1</span>
+              <button class="btn-remove-goal" title="Remove goal">×</button>
+            </div>
+            <div class="form-group">
+              <label>Goal Name</label>
+              <input type="text" class="goal-name" placeholder="e.g. Emergency Fund" value="Emergency Fund">
+            </div>
+            <div class="goal-card-row">
+              <div class="form-group">
+                <label>Target Amount (₹)</label>
+                <div class="input-stepper">
+                  <button type="button" class="btn-step btn-step-minus" data-step="1000">−</button>
+                  <input type="number" class="goal-amount" placeholder="e.g. 300000" value="300000" min="0" step="1000">
+                  <button type="button" class="btn-step btn-step-plus" data-step="1000">+</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Timeline (Years)</label>
+                <div class="input-stepper">
+                  <button type="button" class="btn-step btn-step-minus" data-step="1">−</button>
+                  <input type="number" class="goal-years" value="1" min="1" max="50" step="1">
+                  <button type="button" class="btn-step btn-step-plus" data-step="1">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="goal-card-input">
+            <div class="goal-card-header">
+              <span class="goal-card-number">2</span>
+              <button class="btn-remove-goal" title="Remove goal">×</button>
+            </div>
+            <div class="form-group">
+              <label>Goal Name</label>
+              <input type="text" class="goal-name" placeholder="e.g. Home Down Payment" value="Home Down Payment">
+            </div>
+            <div class="goal-card-row">
+              <div class="form-group">
+                <label>Target Amount (₹)</label>
+                <div class="input-stepper">
+                  <button type="button" class="btn-step btn-step-minus" data-step="1000">−</button>
+                  <input type="number" class="goal-amount" placeholder="e.g. 2000000" value="2000000" min="0"
+                    step="1000">
+                  <button type="button" class="btn-step btn-step-plus" data-step="1000">+</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Timeline (Years)</label>
+                <div class="input-stepper">
+                  <button type="button" class="btn-step btn-step-minus" data-step="1">−</button>
+                  <input type="number" class="goal-years" value="5" min="1" max="50" step="1">
+                  <button type="button" class="btn-step btn-step-plus" data-step="1">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="goal-card-input">
+            <div class="goal-card-header">
+              <span class="goal-card-number">3</span>
+              <button class="btn-remove-goal" title="Remove goal">×</button>
+            </div>
+            <div class="form-group">
+              <label>Goal Name</label>
+              <input type="text" class="goal-name" placeholder="e.g. Retirement Corpus" value="Retirement Corpus">
+            </div>
+            <div class="goal-card-row">
+              <div class="form-group">
+                <label>Target Amount (₹)</label>
+                <div class="input-stepper">
+                  <button type="button" class="btn-step btn-step-minus" data-step="1000">−</button>
+                  <input type="number" class="goal-amount" placeholder="e.g. 50000000" value="50000000" min="0"
+                    step="1000">
+                  <button type="button" class="btn-step btn-step-plus" data-step="1000">+</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Timeline (Years)</label>
+                <div class="input-stepper">
+                  <button type="button" class="btn-step btn-step-minus" data-step="1">−</button>
+                  <input type="number" class="goal-years" value="32" min="1" max="50" step="1">
+                  <button type="button" class="btn-step btn-step-plus" data-step="1">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-add-goal" id="addGoalBtn">+ Add another goal</button>
+      </div>
+
+      <!-- Navigation -->
+      <div class="wizard-nav">
+        <button class="btn-secondary" id="btnPrev" style="visibility:hidden">← Back</button>
+        <button class="btn-primary" id="btnNext">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ PROCESSING ═══════════ -->
+  <div class="processing-screen" id="processingScreen" style="display:none">
+    <div class="processing-logo">WealthPilot</div>
+    <div class="processing-bar">
+      <div class="processing-bar-fill" id="processingBarFill"></div>
+    </div>
+    <div class="processing-text" id="processingText">Initializing</div>
+  </div>
+
+  <!-- ═══════════ DASHBOARD ═══════════ -->
+  <div class="dashboard" id="dashboard" style="display:none">
+    <nav class="top-nav">
+      <div class="nav-logo">WealthPilot</div>
+      <div class="nav-actions">
+        <span class="profile-badge" id="profileBadge"></span>
+        <button class="btn-reconfigure" id="reconfigureBtn">⟲ Reconfigure</button>
+      </div>
+    </nav>
+
+    <div class="dashboard-content">
+      <div class="dashboard-layout">
+        <!-- Sticky Nav -->
+        <nav class="dashboard-nav">
+          <a href="#sectionSummary" class="nav-link active">Summary</a>
+          <a href="#sectionProjections" class="nav-link">Projections</a>
+          <a href="#sectionNetWorth" class="nav-link">Net Worth</a>
+          <a href="#sectionAllocation" class="nav-link">Allocation</a>
+          <a href="#sectionSIP" class="nav-link">SIP Plan</a>
+          <a href="#sectionRetirement" class="nav-link">Retirement</a>
+          <a href="#sectionGoals" class="nav-link">Goals</a>
+          <a href="#sectionWhatIf" class="nav-link">Simulator</a>
+          <a href="#sectionRisks" class="nav-link">Risk DNA</a>
+          <a href="#sectionAI" class="nav-link">AI Strategy</a>
+        </nav>
+
+        <!-- Main Content Column -->
+        <div class="dashboard-main">
+          <!-- ── 1. Financial Summary ── -->
+          <div class="section" id="sectionSummary">
+            <div class="section-header">
+              <span class="section-label">Financial Overview</span>
+              <h2>Key Metrics</h2>
+              <p>Your financial vital signs — pure numbers, no interpretation.</p>
+            </div>
+            <div class="summary-grid" id="summaryGrid"></div>
+          </div>
+
+          <!-- ── 2. Income & Expense Projections ── -->
+          <div class="section" id="sectionProjections">
+            <div class="section-header">
+              <span class="section-label">Multi-Scenario Modeling</span>
+              <h2>Income & Expense Trajectories</h2>
+              <p>Three scenarios — conservative, base case, and optimistic — over your working life.</p>
+            </div>
+            <div class="glass-card">
+              <div class="charts-row">
+                <div>
+                  <h3 style="font-size:0.88rem;margin-bottom:14px;color:var(--text-secondary)">Annual Income Projection
+                  </h3>
+                  <div class="chart-container"><canvas id="chartIncome"></canvas></div>
+                </div>
+                <div>
+                  <h3 style="font-size:0.88rem;margin-bottom:14px;color:var(--text-secondary)">Annual Expense Projection
+                  </h3>
+                  <div class="chart-container"><canvas id="chartExpense"></canvas></div>
+                </div>
+              </div>
+              <div class="chart-legend-custom">
+                <div class="legend-item">
+                  <div class="legend-dot" style="background:var(--chart-conservative)"></div>Conservative
+                </div>
+                <div class="legend-item">
+                  <div class="legend-dot" style="background:var(--chart-base)"></div>Base Case
+                </div>
+                <div class="legend-item">
+                  <div class="legend-dot" style="background:var(--chart-optimistic)"></div>Optimistic
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── 3. Net Worth Projection ── -->
+          <div class="section" id="sectionNetWorth">
+            <div class="section-header">
+              <span class="section-label">Wealth Accumulation</span>
+              <h2>Net Worth Projections</h2>
+              <p>Projected wealth trajectory under three uncertainty models.</p>
+            </div>
+            <div class="glass-card">
+              <div class="chart-container" style="height:380px"><canvas id="chartNetWorth"></canvas></div>
+              <div class="chart-legend-custom">
+                <div class="legend-item">
+                  <div class="legend-dot" style="background:var(--chart-conservative)"></div>Conservative
+                </div>
+                <div class="legend-item">
+                  <div class="legend-dot" style="background:var(--chart-base)"></div>Base Case
+                </div>
+                <div class="legend-item">
+                  <div class="legend-dot" style="background:var(--chart-optimistic)"></div>Optimistic
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── 4. Asset Allocation ── -->
+          <div class="section" id="sectionAllocation">
+            <div class="section-header">
+              <span class="section-label">Investment Structure</span>
+              <h2>Asset Allocation Plan</h2>
+              <p>Age and risk-adjusted allocation framework — no specific product recommendations.</p>
+            </div>
+            <div class="glass-card">
+              <div class="allocation-grid">
+                <div class="allocation-chart-wrap">
+                  <div class="chart-container" style="width:260px;height:260px"><canvas id="chartAllocation"></canvas>
+                  </div>
+                </div>
+                <div class="allocation-details" id="allocationDetails"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── 5. SIP Investment Plan ── -->
+          <div class="section" id="sectionSIP">
+            <div class="section-header">
+              <span class="section-label">Systematic Investment</span>
+              <h2>SIP Plan & Corpus Growth</h2>
+              <p>Step-up SIP strategy with projected corpus evolution over time.</p>
+            </div>
+            <div class="glass-card">
+              <div class="sip-summary-grid" id="sipSummary"></div>
+              <div class="chart-container" style="height:300px;margin-bottom:24px"><canvas id="chartSipGrowth"></canvas>
+              </div>
+              <div class="sip-table-wrap">
+                <table class="sip-table" id="sipTable">
+                  <thead>
+                    <tr>
+                      <th>Year</th>
+                      <th>Monthly SIP</th>
+                      <th>Total Invested</th>
+                      <th>Corpus Value</th>
+                      <th>Gains</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── 6. Retirement Trajectory ── -->
+          <div class="section" id="sectionRetirement">
+            <div class="section-header">
+              <span class="section-label">Long-Term Planning</span>
+              <h2>Retirement Trajectory</h2>
+              <p>Are you on track? Target, projected, and gap analysis.</p>
+            </div>
+            <div class="glass-card">
+              <div class="sip-summary-grid" id="retirementMetrics"></div>
+              <div class="chart-container" style="height:320px"><canvas id="chartRetirement"></canvas></div>
+            </div>
+          </div>
+
+          <!-- ── 7. Goal Tracker ── -->
+          <div class="section" id="sectionGoals">
+            <div class="section-header">
+              <span class="section-label">Goal Progress</span>
+              <h2>Financial Goal Tracker</h2>
+              <p>How each financial goal maps against your projected capacity.</p>
+            </div>
+            <div class="goals-grid" id="goalsGrid"></div>
+          </div>
+
+          <!-- ── 8. What-If Simulator ── -->
+          <div class="section" id="sectionWhatIf">
+            <div class="section-header">
+              <span class="section-label">Scenario Analysis</span>
+              <h2>What-If Simulator</h2>
+              <p>Stress-test your financial plan against real-life scenarios.</p>
+            </div>
+            <div class="glass-card">
+              <div class="whatif-layout">
+                <div class="whatif-controls">
+                  <div>
+                    <label>Scenario</label>
+                    <select id="whatifScenario">
+                      <option value="jobLoss">Job loss / Career break</option>
+                      <option value="emergencyExpense">Emergency medical expense</option>
+                      <option value="differentIncrement">Different salary increment</option>
+                      <option value="earlyRetirement">Early retirement</option>
+                      <option value="marketCrash">Market correction</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label id="whatifParamLabel">Duration (months)</label>
+                    <input type="number" id="whatifParam" value="6" min="1">
+                  </div>
+                  <button class="btn-simulate" id="whatifRun">Run Simulation →</button>
+                </div>
+                <div class="whatif-result-area">
+                  <div class="chart-container" style="height:300px"><canvas id="chartWhatIf"></canvas></div>
+                  <div class="whatif-impact" id="whatifImpact" style="display:none"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── 9. Behavioral Risks ── -->
+          <div class="section" id="sectionRisks">
+            <div class="section-header">
+              <span class="section-label">Risk Intelligence</span>
+              <h2>Behavioral Risk Detection</h2>
+              <p>Patterns and structural risks in your current financial setup.</p>
+            </div>
+            <div class="risk-alerts-container" id="risksGrid"></div>
+          </div>
+
+          <!-- ── 10. AI Analysis & Strategy ── -->
+          <div class="section" id="sectionAI">
+            <div class="section-header">
+              <span class="section-label">AI Intelligence Layer</span>
+              <h2>Analysis & Strategy</h2>
+              <p>What the numbers mean, why we made these choices, and the trade-offs involved.</p>
+            </div>
+
+            <!-- Analysis Panels -->
+            <div class="analysis-panels" id="explanationGrid"></div>
+
+            <!-- Trade-offs -->
+            <div class="tradeoff-section">
+              <div class="tradeoff-header">
+                <div class="tradeoff-header-icon">⚖️</div>
+                <div>
+                  <h3>Trade-off Analysis</h3>
+                  <p>Every financial decision has a cost. Here's what you're trading.</p>
+                </div>
+              </div>
+              <div class="tradeoff-cards" id="tradeoffsGrid"></div>
+            </div>
+          </div>
+
+          <!-- ── 11. Disclaimer ── -->
+          <div class="section" id="sectionDisclaimer">
+            <div class="disclaimer-section">
+              <div class="disclaimer-icon">⚠️</div>
+              <div class="disclaimer-title">Important Disclaimer</div>
+              <div class="disclaimer-text">
+                WealthPilot is an educational financial simulation and modeling tool. It does <strong>not</strong>
+                constitute financial advice, investment recommendation, or product endorsement. All projections are
+                based on
+                mathematical models using assumed growth rates and inflation — actual outcomes will differ. Past returns
+                do
+                not indicate future performance. Asset class returns are illustrative averages, not guaranteed. Consult
+                a
+                SEBI-registered investment advisor before making any financial decisions. No buy/sell/hold
+                recommendations
+                are provided or implied. WealthPilot does not recommend, endorse, or suggest any specific mutual fund,
+                stock, bond, insurance product, or financial instrument.
+              </div>
+            </div>
+          </div>
+
+        </div> <!-- End dashboard-main -->
+      </div> <!-- End dashboard-layout -->
+    </div> <!-- End dashboard-content -->
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
